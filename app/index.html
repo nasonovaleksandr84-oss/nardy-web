@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Нарды</title>
+    <!-- Официальный скрипт Telegram: передаёт данные входа. Вне Telegram ничего не делает. -->
+    <script defer src="https://telegram.org/js/telegram-web-app.js"></script>
+    <!--
+      Маячок «начал открывать игру» (2026-12-19): уходит сразу, до загрузки приложения, чтобы
+      видеть и тех, кто закрыл окно на загрузке. tg id и метка запуска — из адреса, без подписи.
+      Адрес сервера подставляет сборка (vite.config.ts).
+    -->
+    <script>
+      (function () {
+        try {
+          var query = new URLSearchParams(location.search);
+          if (query.get('env') === 'test' || !navigator.sendBeacon) return;
+          var hash = new URLSearchParams(location.hash.slice(1));
+          var data = new URLSearchParams(hash.get('tgWebAppData') || '');
+          var user = JSON.parse(data.get('user') || '{}');
+          var body = {
+            tg: user.id || null,
+            source: hash.get('tgWebAppStartParam') || data.get('start_param') || null,
+            platform: hash.get('tgWebAppPlatform') || null,
+          };
+          navigator.sendBeacon('https://82.115.51.213/prod/boot', JSON.stringify(body));
+        } catch (error) {
+          // Маячок не должен мешать запуску.
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/nardy-web/app/assets/index-BJYDjww7.js"></script>
+    <link rel="modulepreload" crossorigin href="/nardy-web/app/assets/api-Cg3DA5oS.js">
+    <link rel="stylesheet" crossorigin href="/nardy-web/app/assets/index-BE1NjYgC.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
